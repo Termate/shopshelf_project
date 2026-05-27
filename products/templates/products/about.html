@@ -1,0 +1,16 @@
+{% extends 'products/base.html' %}
+{% block content %}
+<section class="container section narrow panel about-panel">
+    <p class="eyebrow">о проекте</p>
+    <h1>ShopShelf</h1>
+    <p>ShopShelf — учебный Django-проект в формате мини-магазина. Пользователь может искать товары, фильтровать каталог, открывать карточки, читать и добавлять отзывы, складывать товары в корзину и оформлять заказ.</p>
+    <p>Администратор может просматривать заказы в отдельной панели на сайте и в стандартной Django-админке.</p>
+    <ul class="feature-list">
+        <li>База данных SQLite</li>
+        <li>Модели: Category, Product, Review, Order, OrderItem</li>
+        <li>Корзина через session</li>
+        <li>Сохранение заказов в БД</li>
+        <li>Панель администратора для просмотра заказов</li>
+    </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'products/base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <div class="eyebrow">новая учебная витрина</div>
+            <h1>Стильный магазин товаров для учёбы, работы и дома</h1>
+            <p>Каталог с фильтрами, поиском, корзиной, оформлением заказов и отзывами. Все данные хранятся в базе данных.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#catalog">Смотреть каталог</a>
+                <a class="btn btn-ghost" href="{% url 'cart' %}">Перейти в корзину</a>
+            </div>
+        </div>
+        <div class="hero-card">
+            {% for item in featured %}
+                <div class="mini-product">
+                    {% if item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.title }}">{% endif %}
+                    <div>
+                        <strong>{{ item.title }}</strong>
+                        <span>{{ item.price }} ₽</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="catalog" class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">каталог</p>
+            <h2>Товары</h2>
+        </div>
+        <p class="muted">Найдено: {{ products|length }}</p>
+    </div>
+
+    <form class="filters" method="get">
+        <input type="text" name="q" value="{{ query }}" placeholder="Поиск по названию или описанию">
+        <select name="category">
+            <option value="">Все категории</option>
+            {% for category in categories %}
+                <option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+        <label class="checkbox"><input type="checkbox" name="stock" value="yes" {% if stock == 'yes' %}checked{% endif %}> В наличии</label>
+        <button class="btn btn-dark" type="submit">Применить</button>
+    </form>
+
+    <div class="product-grid">
+        {% for product in products %}
+            <article class="product-card">
+                <a class="product-image" href="{{ product.get_absolute_url }}">
+                    {% if product.image_url %}
+                        <img src="{{ product.image_url }}" alt="{{ product.title }}">
+                    {% else %}
+                        <div class="placeholder">ShopShelf</div>
+                    {% endif %}
+                </a>
+                <div class="product-body">
+                    <div class="product-meta">
+                        <span>{{ product.category.name }}</span>
+                        {% if product.in_stock %}<span class="badge ok">В наличии</span>{% else %}<span class="badge no">Нет</span>{% endif %}
+                    </div>
+                    <h3><a href="{{ product.get_absolute_url }}">{{ product.title }}</a></h3>
+                    <p>{{ product.description|truncatechars:95 }}</p>
+                    <div class="product-bottom">
+                        <strong>{{ product.price }} ₽</strong>
+                        {% if product.in_stock %}
+                            <a class="btn btn-primary" href="{% url 'add_to_cart' product.id %}">В корзину</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty">По вашему запросу ничего не найдено.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

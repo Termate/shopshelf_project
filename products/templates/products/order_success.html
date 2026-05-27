@@ -1,0 +1,11 @@
+{% extends 'products/base.html' %}
+{% block content %}
+<section class="container section narrow success-box">
+    <div class="success-icon">✓</div>
+    <h1>Заказ оформлен</h1>
+    <p>Спасибо! Ваш заказ #{{ order_id }} сохранён в базе данных.</p>
+    <div class="hero-actions center">
+        <a class="btn btn-primary" href="{% url 'product_list' %}">Вернуться в каталог</a>
+    </div>
+</section>
+{% endblock %}

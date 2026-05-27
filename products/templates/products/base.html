@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopShelf</title>
+    <link rel="stylesheet" href="{% static 'products/css/style.css' %}">
+</head>
+<body>
+<header class="header">
+    <div class="container nav">
+        <a class="logo" href="{% url 'product_list' %}"><span>Shop</span>Shelf</a>
+        <nav class="nav-links">
+            <a href="{% url 'product_list' %}">Каталог</a>
+            <a href="{% url 'cart' %}">Корзина{% if cart_count %} <b>{{ cart_count }}</b>{% endif %}</a>
+            <a href="{% url 'about' %}">О проекте</a>
+            <a class="admin-link" href="{% url 'dashboard_orders' %}">Администратор</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    {% if messages %}
+        <div class="container messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div>
+            <strong>ShopShelf</strong><br>
+            Учебный Django-магазин с каталогом, корзиной, отзывами и заказами.
+        </div>
+        <div class="muted">Python · Django · SQLite · Templates</div>
+    </div>
+</footer>
+</body>
+</html>

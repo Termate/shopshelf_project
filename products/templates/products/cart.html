@@ -1,0 +1,31 @@
+{% extends 'products/base.html' %}
+{% block content %}
+<section class="container section narrow">
+    <div class="section-head">
+        <div><p class="eyebrow">корзина</p><h1>Ваш заказ</h1></div>
+    </div>
+    {% if items %}
+        <div class="cart-list">
+            {% for item in items %}
+                <div class="cart-item">
+                    {% if item.product.image_url %}<img src="{{ item.product.image_url }}" alt="{{ item.product.title }}">{% endif %}
+                    <div class="cart-main">
+                        <strong>{{ item.product.title }}</strong>
+                        <span>{{ item.quantity }} × {{ item.product.price }} ₽</span>
+                    </div>
+                    <strong>{{ item.total }} ₽</strong>
+                    <a class="remove" href="{% url 'remove_from_cart' item.product.id %}">Удалить</a>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="total-box">
+            <span>Итого</span>
+            <strong>{{ total }} ₽</strong>
+        </div>
+        <a class="btn btn-primary big" href="{% url 'checkout' %}">Оформить заказ</a>
+    {% else %}
+        <div class="empty">Корзина пока пустая.</div>
+        <a class="btn btn-primary" href="{% url 'product_list' %}">Вернуться в каталог</a>
+    {% endif %}
+</section>
+{% endblock %}

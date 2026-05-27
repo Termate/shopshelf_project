@@ -1,0 +1,46 @@
+{% extends 'products/base.html' %}
+{% block content %}
+<section class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">панель администратора</p>
+            <h1>Заказы покупателей</h1>
+        </div>
+        <a class="btn btn-ghost" href="{% url 'product_list' %}">Вернуться в магазин</a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat"><span>Заказов</span><strong>{{ total_orders }}</strong></div>
+        <div class="stat"><span>Товаров продано</span><strong>{{ total_items }}</strong></div>
+        <div class="stat"><span>Выручка</span><strong>{{ total_revenue }} ₽</strong></div>
+    </div>
+
+    <div class="orders-list">
+        {% for order in orders %}
+            <article class="order-card">
+                <div class="order-top">
+                    <div>
+                        <h3>Заказ #{{ order.id }}</h3>
+                        <p class="muted">{{ order.created_at|date:"d.m.Y H:i" }}</p>
+                    </div>
+                    <strong>{{ order.total_price }} ₽</strong>
+                </div>
+                <div class="customer-grid">
+                    <p><b>Покупатель:</b> {{ order.customer_name }}</p>
+                    <p><b>Email:</b> {{ order.email }}</p>
+                    <p><b>Телефон:</b> {{ order.phone }}</p>
+                    <p><b>Адрес:</b> {{ order.address }}</p>
+                    {% if order.comment %}<p><b>Комментарий:</b> {{ order.comment }}</p>{% endif %}
+                </div>
+                <div class="order-items">
+                    {% for item in order.items.all %}
+                        <div><span>{{ item.product.title }} × {{ item.quantity }}</span><strong>{{ item.total_price }} ₽</strong></div>
+                    {% endfor %}
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty">Пока заказов нет. Оформите тестовый заказ через корзину.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
